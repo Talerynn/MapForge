@@ -1,0 +1,80 @@
+id: dsm_crew_quarters
+name: "dsm_crew_quarters"
+
+legend:
+  "#": "Plating + WallReinforcedDSM@W"
+  "%": "Plating + WallReinforcedDSM@N"
+  "_": "FloorMS13WoodWide"
+  ",": "FloorDarkDiagonal"
+  "D": "FloorTechMaint2 + AirlockCommandLockedDSM@E + FirelockGlass@E"
+  ":": "FloorTechMaint2"
+  "&": "Plating + WallReinforcedDSM@E"
+  "$": "Plating + WallReinforcedDSM@S"
+  ";": "FloorDarkDiagonalMini"
+  "d": "FloorTechMaint2 + AirlockCommandLockedDSMHorizontal@E + FirelockGlass@E"
+  "E": "Plating + BlastDoorOpen@E + Grille@N + ReinforcedPlasmaWindow@N"
+  "W": "FloorMS13WoodWide + PlasmaReinforcedWindowDirectional@E"
+  "e": "Plating + BlastDoorOpen@W + Grille@N + ReinforcedPlasmaWindow@N"
+
+layers:
+  hull: |-
+    %%#&D#D%%
+    E__W,#_:e
+    %___,d_:%
+    %,,###_:#
+    %D&$;####
+  mv: |-
+    .........
+    ...+++...
+    ..++.....
+    .++......
+    .+.......
+  lv: |-
+    ++..+..++
+    .+++++++.
+    .+..+..+.
+    +++++++++
+    ++.+++.++
+
+things:
+  "APCBasic": "5,1@W"
+  "AirAlarm": "1,0@S 7,0@S 3,4@S"
+  "BookshelfFilled": "3,1@S"
+  "CarpetPurple": "6,2@W"
+  "CigarRoyalCase": "2,1@S"
+  "ClosetCabinetWood": "7,1@S"
+  "ComputerAdvancedRadar": "4,4@S"
+  "CrateBreakWood": "7,3@S"
+  "DefibrillatorCabinetFilled": "0,4@S"
+  "GasPipeBend": "6,4@W"
+  "GasPipeStraight": "1,4@N 3,4@E 4,4@E 5,4@E"
+  "GasPipeTJunction": "2,4@E"
+  "GasVentPump": "2,3@S 6,3@S"
+  "GasVentScrubber": "1,3@S"
+  "KitchenMicrowave": "2,3@S"
+  "N14BedWood": "7,2@S"
+  "N14BedWoodBunk": "7,2@S"
+  "N14ChairArmchair": "6,3@N"
+  "N14ChairWood1": "1,1.5@N 2,1.5@N"
+  "N14TableMetalGrate": "2,3@W"
+  "Poweredlight": "1,1@S 7,1@S 4,2@N 4,4@S"
+  "ShelfBar": "2,0@S"
+  "StationMap": "3,3@N"
+  "TableWood": "1,1@E 2,1@E"
+
+decals:
+  "BrickTileSteelBox#D381C996": "4,4"
+  "BrickTileSteelCornerSe#D381C996": "2,3"
+  "BrickTileSteelInnerNe#D381C996": "4,2"
+  "BrickTileSteelInnerSe#D381C996": "1,3"
+  "BrickTileSteelLineE#D381C996": "4,1"
+  "BrickTileSteelLineS#D381C996": "4,2"
+  "BrickTileSteelLineW#D381C996": "1,3"
+  "TechE#FFFFFFFF": "5,2"
+  "TechN#FFFFFFFF": "4,0 1,3 2,3"
+  "TechS#FFFFFFFF": "1,4"
+  "TechW#FFFFFFFF": "4,1 7,1 4,2 7,2 7,3"
+  "WarnLineE#D381C996": "7,1 7,2 7,3"
+  "WarnLineN#D381C996": "4,0 6,0"
+  "WarnLineS#D381C996": "5,2"
+  "WarnLineW#D381C996": "6,0 1,4"

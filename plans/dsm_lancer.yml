@@ -1,0 +1,256 @@
+# DSM Lancer: medium strike frigate, crew of 4 to 5.
+# Role: closes in nose first, breaks shields with four pulse lasers and puts 120mm through the gap.
+# Front to back: gun arms, magazine and shield, crew to both sides of gun house and bridge, cross corridor, engines and docks.
+id: DsmLancer
+name: "DSM Lancer"
+mirror: odd
+price: 70000
+
+legend:
+  "#": "Plating + WallPlastitaniumDSM"
+  "H": "Plating + WallReinforcedDSM"
+  "c": "Lattice + WallPlastitaniumDiagonalCurved@S"     # rounded corners, open to the upper left
+  "b": "Lattice + WallPlastitaniumDiagonalCurved@W"     # upper right
+  "a": "Lattice + WallPlastitaniumDiagonalCurved@E"     # lower left
+  "W": "Plating + BlastDoorOpen@S + Grille + ReinforcedPlasmaWindow"
+  "V": "Plating + Grille + ReinforcedPlasmaWindow"      # inner windows, so a passage has something to look at
+  "G": "Plating + AtmosDeviceFanTiny + BlastDoor@N"
+  "D": "FloorTechMaint2 + AirlockCommandLockedDSM@S + FirelockGlass@S"
+  "E": "FloorTechMaint2 + AirlockCommandLockedDSMHorizontal@S + FirelockGlass@E"
+  "K": "FloorTechMaint2 + AirlockShuttle@S + AtmosDeviceFanTiny"
+  "S": "Plating + ThrusterDSMWarship@S"
+  "L": "Plating + ThrusterDSMWarship@E"
+  "T": "Plating + ThrusterDSMWarship@N"
+  "R": "FloorHullReinforced"
+  "=": "Lattice"
+  ",": "FloorTechMaint2"
+  "_": "FloorDarkDiagonal"
+  ":": "FloorDarkDiagonalMini"
+  "f": "FloorReinforced"
+  "~": "FloorMS13WoodWide"
+  "w": "FloorWhiteOffset"
+
+layers:
+  hull: |-
+    .......cSb..
+    .......###..
+    ......c#,#..
+    ......#,,#..
+    .....R#,,#==
+    ....c##D##..
+    ....#ff,,#..
+    ....#ff,,#RR
+    ...c##HDHHGG
+    ...#~,H:Hfff
+    ..c#~,E:Efff
+    ..L#~,H,HWWW
+    ..a#HHH,H___
+    ...#wwE:E___
+    ...#wwH:V___
+    ...#HHH:HHHD
+    ...#::::::::
+    .c##DHHDHHVD
+    R#,,,,H,,H__
+    ##,,,,H,,H__
+    L#,,,,H,,HHD
+    a#,,,####Hff
+    .a#,,#===Hff
+    ..#HH#...aK#
+    ..#TT#......
+    ..#..#......
+  supply: |-
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    .......+....
+    .......+....
+    ......+++...
+    .......+....
+    .......+....
+    ......+++...
+    .......+....
+    .......+....
+    .......+++++
+    .......+...+
+    ......++...+
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+  waste: |-
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ............
+    ......+.....
+    ......+.....
+    ......+.....
+    ......+.....
+    ......+++++.
+    ......+.....
+    ......+.....
+    ......+.....
+    ......+.....
+    ......+.....
+    ......+.....
+    ............
+    ............
+    ............
+    ............
+
+draw_once:
+  - "fill , 17,13 18,14"          # starboard: ship's armoury instead of the infirmary
+  - "fill _ 17,9 18,11"           # starboard: captain, not bunks
+
+auto: [hv, mv, lv]
+
+rooms:
+  Gun house: 9,9 13,10
+  Bridge: 9,12 13,14
+  Bunks: 4,9 5,11
+  Captain: 17,9 18,11
+  Infirmary: 4,13 5,14
+  Armoury: 17,13 18,14
+  Magazine: 5,6 8,7
+  Shield room: 14,6 17,7
+  Cross corridor: 4,16 18,16
+  Port engine: 2,18 5,20
+  Starboard engine: 17,18 20,20
+  Power: 7,18 8,20
+  Gas: 14,18 15,20
+  Docking lobby: 10,18 12,19
+
+# same on both sides
+things:
+  AAAHardpointSmallEnergy: "5,4@S 0,18@S"
+  WeaponTurretRetribution: "5,4@N 0,18@N"
+  GasVentPump: "7,7 5,10 9,10 9,13 5,13 8,18 5,18 11,19"
+  GasVentScrubber: "5,11 5,14 5,20 5,16 10,14"
+  GasPassiveVent: "6,22"
+  Poweredlight: "8,3 5,6 4,9 9,14 4,16 9,16 3,18 10,18"
+  PoweredlightRed: "9,9"
+  PoweredSmallLight: "7,11 7,9 10,21 4,14 2,21 8,20"
+  AirAlarm: "4,8 4,12 5,17"
+  # catwalk in the working passages, stairs where they meet the crew deck
+  Catwalk: "7,11 7,12 8,2 7,3 8,3 9,10 10,10 11,10 3,19 3,20 3,21 3,22 4,22 7,22 8,22"
+  StairDark: "7,14"
+  Railing: "10,4@N 10,4@S 11,4@N 11,4@S 10,7@N 11,7@N 3,19@W 3,20@W 3,21@W 7,22@S 8,22@S"
+  AtmosFixBlockerMarker: "7,0 5,4 10,4 11,4 10,7 11,7 2,11 0,18 0,20 3,24 4,24 6,22 7,22 8,22"
+  Firelock: "7,9 7,15"
+  ExtinguisherCabinetFilled: "4,15"
+  Gyroscope: "4,21"
+  ImperialFlag: "10,15"
+  SurveillanceCameraGeneral: "8,6@E"
+  PosterDSMValkenrathZehring: "9,17"
+
+decals:
+  # purple trim marks where the crew walks: corridors, bridge, lobby
+  "BrickTileSteelLineW#D381C996": "7,9 7,10 7,13 9,13 10,19"
+  "BrickTileSteelLineE#D381C996": "7,9 7,10 7,13"
+  "BrickTileSteelLineN#D381C996": "4,16 5,16 6,16 8,16 9,16 10,16 10,12 11,12"
+  "BrickTileSteelLineS#D381C996": "5,16 6,16 8,16 9,16 10,16 10,14"
+  "BrickTileSteelCornerNw#D381C996": "9,12 10,18"
+  "BrickTileSteelCornerSw#D381C996": "9,14"
+  # hazard marks only under guns, boxes only where cargo stands
+  "WarnBox#D381C996": "11,9 5,4 0,18"
+  "Delivery#D381C996": "13,9 13,10"
+
+# only once, columns of the whole ship
+once:
+  # gun arms: tools to port, a charger for the pulse lasers to starboard
+  ToolboxMechanicalFilled: "8,4"
+  EmergencyLight: "8,2 14,2"
+  ClosetWallFireFilledRandom: "7,2 15,2"
+  # gun house: the shells lie next to the breech
+  AAAHardpointFixed: "11,9@N"
+  WeaponTurretMediumArtillery: "11,9@N"
+  Crate120mmAmmo: "13,9 13,10"
+  SignalButtonDirectional: "8,9@E 8,12@E"
+  # magazine: spare shells of three kinds and the service bench
+  CrateArtilleryAmmo: "5,7"
+  Crate120mmAmmoPlasma: "6,7"
+  Crate120mmAmmoGyrostable: "5,6"
+  LockerWeldingSuppliesFilled: "8,6"
+  # shield room
+  ShieldEmitterSmall: "16,6"
+  SubstationBasic: "8,19 14,7"
+  CrateEngineeringCableBulk: "17,7"
+  PowerCellRecharger: "17,6"
+  # bridge
+  ComputerTabletopTargeting: "9,12@S"
+  ComputerTabletopAdvancedRadar: "10,12@S"
+  ComputerTabletopShuttle: "11,12@S"
+  ComputerTabletopCommsShip: "12,12@S"
+  ComputerTabletopPowerMonitoring: "13,12@S"
+  ComputerTabletopSurveillanceCameraMonitor: "9,14@E"
+  FaxMachineShip: "13,14"
+  ChairPilotSeat: "10,13@N 11,13@N 12,13@N"
+  NFHolopadShip: "11,14"
+  WarpPointShip: "11,14"
+  # bunks: four sleep here, wood ends where the boots come off
+  N14BedWoodBunk: "4,10 4,11"
+  N14BedWood: "4,10 4,11 18,9"
+  N14Dresser: "4,9"
+  ClosetCabinetWood: "5,9"
+  PosterDSMGirl: "5,8@S"
+  # captain
+  BedsheetRD: "18,9"
+  BookshelfFilled: "17,9"
+  CarpetPurple: "17,10 18,10"
+  TableFancyPurple: "18,11"
+  N14ChairArmchair: "17,11@E"
+  CigarRoyalCase: "17.9,11.1"
+  LuxuryPen: "18.2,10.9"
+  # infirmary, armoury
+  MedicalBed: "4,14"
+  VendingMachineMedical: "4,13"
+  DefibrillatorCabinetFilled: "5,15@N"
+  WeaponCapacitorRecharger: "18,14 14,4"
+  Rack: "18,13 5,19 8,4"
+  WeaponSubMachineGunDSMArbiter: "18,12.9 18,13.1"
+  SuitStorageWallmount: "18,12"
+  # port engine: both generators along the hull, fuel next to them. everything electrical is in the closet beside it
+  BoriaticGeneratorEinsteinShuttle: "2,19 2,21"
+  JugBoriaticFuel: "4.75,19 5,19 5.25,19"
+  BoriaticFuelTankFull: "4,22"
+  CableTerminal: "7,20"
+  SMESBasic: "8,20"
+  SignElectricalMed: "8,17"
+  # starboard engine and gas closet
+  GravityGeneratorMini: "20,19"
+  VendingMachineYouTool: "20,20"
+  ClosetFireFilled: "20,18"
+  CrateAluminium: "17,19"
+  WeldingFuelTankFull: "18,22"
+  SignAtmos: "14,17"
+  GasPort: "15,19"
+  AirCanister: "15,19"
+  OxygenCanister: "14,19"
+  NitrogenCanister: "14,20"
+  # cross corridor, docking lobby
+  StationMap: "8,15"
+  FireAxeCabinetFilled: "14,15"
+  CrescentSuitStorageDSMVoidsuit: "10,19"
+  VendingMachineTankDispenserEVA: "12,19"
+  ClosetWallEmergencyFilledRandom: "9,19 13,19 9,21 13,21"
+  APCBasic: "8,8 6,15 6,17 16,17 13,15"
+  TableReinforced: "9,12 10,12 11,12 12,12 13,12 9,14 13,14 18,14 17,6 14,4"
+
+links:
+  - "8,9 -> 10,8 11,8 12,8: Pressed>Toggle"
+  - "8,12 -> 9,11 10,11 11,11 12,11 13,11: Pressed>Toggle"
