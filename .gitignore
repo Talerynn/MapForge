@@ -1,0 +1,9 @@
+# made by the tool on every computer
+cache/
+root.txt
+__pycache__/
+*.pyc
+
+# finished maps and pictures, only the example is kept
+out/*
+!out/dsm_lancer.*
