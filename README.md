@@ -66,6 +66,10 @@ Tips:
 
 The plan format and all details are in [AI_GUIDE.md](AI_GUIDE.md).
 
+## Before you share a map
+
+Many SS14 servers and projects don't accept AI-made work. Check their rules first, and go over the map yourself before you submit it.
+
 ## License
 
 Copyright (c) 2026 MapForge contributors. Licensed under [AGPL-3.0-or-later](LICENSE).
